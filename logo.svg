@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="96" fill="#0b0c10"/>
+<rect x="24" y="24" width="464" height="464" rx="88" fill="#111319" stroke="#5bb1ff" stroke-width="6"/>
+<text x="256" y="210" text-anchor="middle" font-size="92" fill="#e9eef5" font-family="PingFang SC,'Noto Sans SC','Microsoft YaHei',Arial" font-weight="700">先哲</text>
+<text x="256" y="308" text-anchor="middle" font-size="34" fill="#cfe6ff" font-family="Arial" letter-spacing="4">RAG</text>
+</svg>

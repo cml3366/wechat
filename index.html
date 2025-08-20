@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="icon" href="logo.svg">
+<meta property="og:title" content="先哲 RAG · 微信内搜索页">
+<meta property="og:description" content="单文件H5 · 微信内可用 · 粘贴YAML即搜">
+<meta property="og:image" content="logo.svg">
+<title>先哲 RAG · 微信内搜索页（单文件 H5）</title>
+<style>
+:root{--bg:#0b0c10;--card:#111319;--ink:#e9eef5;--muted:#a6b0bd;--accent:#5bb1ff;--chip:#1a1f2b;--ring:#2a3140}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}.wrap{max-width:980px;margin:0 auto;padding:18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.btn{background:#162031;border:1px solid var(--ring);color:var(--ink);padding:10px 12px;border-radius:12px;cursor:pointer;transition:.2s;font-size:14px}
+.btn:hover{border-color:var(--accent)}.btn.ghost{background:transparent;border-color:#263041}.btn.ok{border-color:#224c35;background:#12261d}
+.searchbox{margin-top:16px;background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:14px 14px 10px}
+.qrow{display:flex;gap:8px;flex-wrap:wrap}.qrow input[type=text]{flex:1;min-width:200px;background:#0f1320;border:1px solid #1e2534;border-radius:12px;padding:12px;color:var(--ink);font-size:15px;outline:none}
+.qrow select{background:#0f1320;border:1px solid #1e2534;border-radius:10px;padding:10px;color:var(--ink);font-size:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);padding:6px 9px;border-radius:999px;border:1px solid #2a3244;font-size:12px;margin:4px 4px 0 0;cursor:pointer;user-select:none}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}.results{margin-top:16px;display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:14px 14px 12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;background:#0f2138;border:1px solid #1f3860;color:#cfe6ff;padding:2px 8px;border-radius:999px}
+.tags{margin-top:6px}.tag{display:inline-block;background:#12212f;color:#cfe6ff;border:1px solid #2b425b;padding:2px 8px;border-radius:999px;font-size:12px;margin:2px 6px 0 0}
+.thesis{margin-top:8px;font-weight:600}.summary{margin-top:6px;line-height:1.6;color:#dbe7f4}.ps{margin-top:6px;color:#cce0f9;font-size:13px}
+.ops{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.empty{color:var(--muted);text-align:center;padding:28px}
+.sec{margin-top:16px;background:#0f1320;border:1px dashed #223047;padding:12px;border-radius:12px}
+textarea{width:100%;min-height:160px;background:#0b101b;border:1px solid #1d2940;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+.foot{margin:18px 0 32px;color:#8fa3bc;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><img src="logo.svg" alt="logo">先哲 RAG · 微信内 H5</div>
+<div class="toolbar">
+<button class="btn" id="btnPaste">导入数据</button>
+<button class="btn ghost" id="btnSave">保存到本地</button>
+<button class="btn ghost" id="btnClear">清空本地</button>
+<button class="btn ok" id="btnShare">复制“使用说明”</button>
+<a class="btn ghost" href="https://github.com/cml3366/wechat" target="_blank" rel="noopener">GitHub</a>
+</div>
+</header>
+
+
+<div class="searchbox">
+<div class="qrow">
+<input id="q" type="text" placeholder="搜索（如：战国 法治 变法 vs 仁政；或直接输入人名/流派/时代）">
+<select id="sort">
+<option value="rel">排序：相关度</option>
+<option value="period">排序：时代</option>
+<option value="figure">排序：人物</option>
+</select>
+<button class="btn" id="btnGo">检索</button>
+</div>
+<div class="filters" id="filters"></div>
+<div class="hint">可点选筛选：<span id="stats"></span></div>
+</div>
+
+
+<div class="results" id="results"></div>
+
+
+</html>
